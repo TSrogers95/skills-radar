@@ -140,6 +140,13 @@ document.getElementById('navslot').innerHTML = navHTML('articles.html');
 })();
 document.getElementById('navmain').innerHTML = navHTML('articles.html');
 
+/* Compiled articles carry the level, so the eligibility rule can be asked
+   about an article directly. Written articles have no level and get nothing,
+   which is right: those discuss the restriction in their own words. */
+function ageCaution(a){
+  return typeof fundingCaution === 'function' ? fundingCaution(a) : null;
+}
+
 function rowHTML(a){
   return '<a class="arow" href="a/' + a.id + '.html">' +
       iconHTML(a.icon) +
@@ -149,6 +156,7 @@ function rowHTML(a){
         '<div class="tagrow">' +
           '<span class="tag ' + tagClass(a.tag) + '">' + a.tag + '</span>' +
           urgencyTag(a.urgency) +
+          (ageCaution(a) ? '<span class="tag t-age">' + ageCaution(a).short + '</span>' : '') +
           (a.compiled ? '<span class="tag t-info">Compiled from the register</span>' : '') +
           (a.route && ROUTES[a.route] ? '<span class="tag t-standard">' + ROUTES[a.route].label + '</span>' : '') +
         '</div>' +

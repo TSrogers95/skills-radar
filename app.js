@@ -49,10 +49,19 @@ function band(n){
 function fundingCaution(s){
   if(!s) return null;
 
-  /* A standard nobody can start is not an eligibility question. */
-  if(/defunded|retired|withdrawn/i.test(String(s.status || ''))) return null;
+  /* Called with two shapes. A register record carries the published wording
+     in status. A feed item carries a semantic code there instead, such as
+     "updated", and keeps the register wording in rawStatus. Read whichever
+     is present rather than keeping two copies of this rule. */
+  const status = String(s.rawStatus || s.status || '');
 
-  if(s.level === 7 || /level 7 age restriction/i.test(String(s.changed || ''))){
+  /* A standard nobody can start is not an eligibility question. */
+  if(/defunded|retired|withdrawn/i.test(status)) return null;
+
+  /* Same split again: a record calls it changed, a feed item changeText. */
+  const changeText = String(s.changed || s.changeText || '');
+
+  if(s.level === 7 || /level 7 age restriction/i.test(changeText)){
     return {
       short: 'Ages 16 to 21',
       label: 'Age restricted',
@@ -1155,7 +1164,13 @@ function compiledArticle(s){
     body: body,
     sources: sources,
     standardName: s.name,
-    standardCode: s.code
+    standardCode: s.code,
+    /* Carried so fundingCaution works on an article object as well as on a
+       register record. The articles list has only the article, and looking
+       the standard up again in every place that renders one is how two
+       copies of the same rule start. */
+    level: s.level,
+    rawStatus: s.status
   };
 }
 

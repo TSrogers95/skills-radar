@@ -236,9 +236,17 @@ function cardHTML(item, i, folded){
   const flag = item.pinned ? '<span class="dotflag" title="Priority"></span>' : '';
   const line = item.short || firstClause(item.summary);
   const tag  = itemTagHTML(item);
+
+  /* Who can be funded, where the card would otherwise read as though anyone
+     could. Level 7 is the live case. It sits with the change tags rather
+     than next to the title, because it qualifies the change rather than
+     naming it. */
+  const caution = typeof fundingCaution === 'function' ? fundingCaution(item) : null;
+
   return '<button class="card ' + item.urgency + (folded ? ' fold' : '') + '" data-i="' + i + '">' +
     flag + '<h3>' + item.title + '</h3>' +
     '<div class="whatchanged"><span class="wclabel">What changed</span>' + tag +
+      (caution ? '<span class="ctag agetag">' + caution.short + '</span>' : '') +
       (older ? '<span class="ctag info">earlier change</span>' : '') + '</div>' +
     '<p>' + line + '</p>' +
     '<span class="cdate">' + fmtShort(item.date) + ' ' + fmtYear(item.date) + '</span>' +
@@ -261,6 +269,8 @@ function openDetail(item){
   const factHTML = facts.map(f =>
     '<div class="fact"><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('');
 
+  const dcaution = typeof fundingCaution === 'function' ? fundingCaution(item) : null;
+
   document.getElementById('drawerbody').innerHTML =
     '<div class="meta">' +
       (item.pinned ? '<span class="pill flag">Priority</span>' : '') +
@@ -274,6 +284,9 @@ function openDetail(item){
     (item.standard ? '<p class="stdname">' + item.standard + '</p>' : '') +
     '<p class="dsum">' + item.summary + '</p>' +
     '<dl class="facts">' + factHTML + '</dl>' +
+    /* After the figures, because it qualifies the funding line directly
+       above it rather than the change itself. */
+    (dcaution ? '<div class="dcaution"><b>' + dcaution.label + '</b>' + dcaution.full + '</div>' : '') +
     '<div class="links">' +
       (item.article ? '<a class="read" href="a/' + item.article + '.html">' + articleLinkLabel(item) + '</a>' : '') +
       '<a href="' + item.url + '" target="_blank" rel="noopener">' +
