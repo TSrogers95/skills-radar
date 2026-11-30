@@ -47,6 +47,28 @@ const esc = s => String(s == null ? '' : s)
 
 const strip = s => String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
+/* The card that appears when a link is shared.
+
+   Without og:image a LinkedIn or Slack preview renders as a bare box with no
+   picture, which is what every link to this site did until now. The URL has
+   to be absolute: a relative path is ignored by every scraper, because they
+   fetch the image without the page's context.
+
+   One card for the whole site rather than one per page. The headline already
+   appears next to the image as og:title, so a per-page picture would mostly
+   repeat it, and generating 225 of them would need a browser at build time
+   that Vercel does not have.
+
+   Dimensions are declared so a scraper can lay the preview out before the
+   image has downloaded. */
+const OG_IMAGE = SITE + '/og.png';
+const OG_IMAGE_TAGS =
+  '<meta property="og:image" content="' + OG_IMAGE + '">\n' +
+  '<meta property="og:image:width" content="1200">\n' +
+  '<meta property="og:image:height" content="630">\n' +
+  '<meta property="og:image:alt" content="Skills Radar. Apprenticeship funding rules, cut down to the changes that affect you.">\n' +
+  '<meta name="twitter:image" content="' + OG_IMAGE + '">';
+
 /* ---------- One article page ---------- */
 
 function page(a, api){
@@ -128,7 +150,8 @@ function page(a, api){
 <meta property="og:url" content="${url}">
 <meta property="article:published_time" content="${a.date}">
 <meta property="article:section" content="${esc(a.tag)}">
-<meta name="twitter:card" content="summary">
+${OG_IMAGE_TAGS}
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(strip(a.title))}">
 <meta name="twitter:description" content="${esc(desc)}">
 
@@ -470,7 +493,8 @@ function injectMeta(){
       '<meta property="og:title" content="' + esc(strip(title)) + '">\n' +
       '<meta property="og:description" content="' + esc(strip(desc)) + '">\n' +
       '<meta property="og:url" content="' + url + '">\n' +
-      '<meta name="twitter:card" content="summary">\n' +
+      OG_IMAGE_TAGS + '\n' +
+      '<meta name="twitter:card" content="summary_large_image">\n' +
       '<meta name="twitter:title" content="' + esc(strip(title)) + '">\n' +
       '<meta name="twitter:description" content="' + esc(strip(desc)) + '">\n' +
       (p.loc === '/' ? siteSchema() : '') +
@@ -600,7 +624,8 @@ function guidePage(g, all, fmtLong, api){
 <meta property="og:title" content="${esc(g.title)}">
 <meta property="og:description" content="${esc(g.description)}">
 <meta property="og:url" content="${url}">
-<meta name="twitter:card" content="summary">
+${OG_IMAGE_TAGS}
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(g.title)}">
 <meta name="twitter:description" content="${esc(g.description)}">
 ${ld.map(x => '<script type="application/ld+json">' + JSON.stringify(x) + '</script>').join('\n')}
@@ -752,6 +777,10 @@ function guidesIndex(all, fmtLong){
 <meta property="og:title" content="Apprenticeship Funding Guides">
 <meta property="og:description" content="Guides to the 2026/27 apprenticeship funding rules, compliance, audit and eligibility.">
 <meta property="og:url" content="${url}">
+${OG_IMAGE_TAGS}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Apprenticeship Funding Guides">
+<meta name="twitter:description" content="Guides to the 2026/27 apprenticeship funding rules, compliance, audit and eligibility.">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
