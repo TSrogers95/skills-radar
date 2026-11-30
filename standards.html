@@ -210,9 +210,17 @@ function occupationChips(s){
 function rowHTML(s){
   const cls = isDefunded(s) ? 'defunded' : (changedRecently(s) ? 'changed' : '');
   const dur = s.months === 0 ? 'Unit' : s.months + ' mo';
+
+  /* Who can be funded, where that is narrower than the band suggests. The
+     register does not carry this, so fundingCaution derives it. Level 7 is
+     the live case: the band is real but most people cannot be funded on it. */
+  const caution = typeof fundingCaution === 'function' ? fundingCaution(s) : null;
+
   return '<tr class="' + cls + '">' +
     '<td class="nm">' +
       '<a class="stdlink" href="' + standardURL(s) + '" target="_blank" rel="noopener">' + s.name + '</a>' +
+      (caution ? '<span class="agecap" title="' + caution.full.replace(/"/g, '&quot;') + '">' +
+                 caution.short + '</span>' : '') +
       '<small>' + s.code + ' &middot; v' + s.version + '</small>' +
       occupationChips(s) +
     '</td>' +

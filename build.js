@@ -36,6 +36,7 @@ function load(){
     'READING:(typeof READING!=="undefined"?READING:[]), GUIDES:(typeof GUIDES!=="undefined"?GUIDES:[]), fmtLong:fmtLong, money:money, band:band, standardVersionURL:standardVersionURL, ' +
     'tagClass:tagClass, urgencyTag:urgencyTag, iconHTML:iconHTML, standardURL:standardURL, ' +
     'otjMinimum:(typeof otjMinimum==="function"?otjMinimum:null), ' +
+    'fundingCaution:(typeof fundingCaution==="function"?fundingCaution:null), ' +
     'pathwaysFor:(typeof pathwaysFor==="function"?pathwaysFor:null), ' +
     'jobTitlesFor:(typeof jobTitlesFor==="function"?jobTitlesFor:null), HERO:HERO, navHTML:navHTML, ' +
     'titleBlockHTML:titleBlockHTML};')();
@@ -280,6 +281,7 @@ function factBox(s, api){
 
   const path = api.pathwaysFor ? api.pathwaysFor(s) : [];
   const jobs = api.jobTitlesFor ? api.jobTitlesFor(s) : [];
+  const caution = api.fundingCaution ? api.fundingCaution(s) : null;
 
   const show = (v, raw) => raw ? v : esc(v);
 
@@ -304,6 +306,7 @@ function factBox(s, api){
       <h2>${esc(s.name)}</h2>
       <dl>${facts.filter(f => f.value !== null && f.value !== undefined && f.value !== '')
         .map(row).join('')}</dl>
+      ${caution ? `<div class="fbcaution"><b>${esc(caution.label)}</b> ${esc(caution.full)}</div>` : ''}
       ${path.length ? `<div class="fbextra"><b>Pathway</b> ${esc(path.join(' · '))}</div>` : ''}
       ${jobs.length ? `<div class="fbextra"><b>Typical job titles</b> ${esc(jobs.slice(0,8).join(', '))}</div>` : ''}
       <a class="fblink" href="${esc(api.standardVersionURL ? api.standardVersionURL(s) : api.standardURL(s))}" target="_blank" rel="noopener">${esc(s.name)} on the Skills England register &nearr;</a>

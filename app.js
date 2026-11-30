@@ -30,6 +30,41 @@ function band(n){
   return (!n || n <= 0) ? '<span class="noband">Not yet set</span>' : money(n);
 }
 
+/* Who can actually be funded on this standard, where that is narrower than
+   the register lets on.
+
+   The register publishes a band, a level and a status. It does not publish
+   eligibility, so a Level 7 record shows a band of £21,000 and says nothing
+   about the fact that most of a workforce cannot be funded on it. Only two
+   of the seventy Level 7 standards mention the restriction in their change
+   text, because it was a policy decision taken against the level rather than
+   an edit made to each record.
+
+   A band is a ceiling for an eligible apprentice, not a figure available for
+   anyone, and that distinction is worth stating wherever the band is shown.
+
+   Returns null where nothing applies. `short` fits a table cell, `full` is
+   for a page with room for it. Add future restrictions here, not at the
+   places that display them. */
+function fundingCaution(s){
+  if(!s) return null;
+
+  /* A standard nobody can start is not an eligibility question. */
+  if(/defunded|retired|withdrawn/i.test(String(s.status || ''))) return null;
+
+  if(s.level === 7 || /level 7 age restriction/i.test(String(s.changed || ''))){
+    return {
+      short: 'Ages 16 to 21',
+      label: 'Age restricted',
+      full: 'Government funding for new starts at Level 7 was withdrawn for anyone aged 22 or over on 1 January 2026. ' +
+            'It remains available for apprentices aged 16 to 21, and for those aged 22 to 24 who are care leavers or hold an Education, Health and Care plan at the start of the apprenticeship. ' +
+            'Anyone who started on or before 31 December 2025 stays funded through to completion. ' +
+            'The band shown here is the ceiling for an eligible apprentice, not a figure available for everyone.'
+    };
+  }
+  return null;
+}
+
 /* A funding band of zero almost always means the register has not published
    one, a standard in development, or a proposal in progress, rather than
    the training being free. Showing "£0" states something untrue, so an
