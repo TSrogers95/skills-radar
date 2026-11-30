@@ -545,6 +545,23 @@ function attentionItems(){
         action:'Read what this means', href:'a/std-.html' + (reg.code || reg.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')) });
     }
 
+    /* The forecast splits a cohort at 25, because that is where co-investment
+       changes. The Level 7 restriction sits at 22, so these figures cannot
+       tell an eligible 21 year old from an ineligible 23 year old and will
+       happily forecast funding nobody can draw. Say that, rather than imply a
+       precision the inputs do not carry. */
+    if(c.level === 7){
+      const older = Math.max(0, heads - Math.min(c.young || 0, heads));
+      out.push({ level:'warn', title:'L7 ' + c.name + ' is age restricted',
+        detail:'Level 7 funding was withdrawn for new starts aged 22 and over on 1 January 2026. It remains available for 16 to 21 year olds, and for 22 to 24 year olds ' +
+          'who are care leavers or hold an EHC plan. Anyone who started on or before 31 December 2025 is funded to completion. ' +
+          'This forecast splits cohorts at 25 rather than 22, so it cannot work out who is eligible' +
+          (older
+            ? ', and ' + older + ' of the ' + heads + ' here ' + (older === 1 ? 'is' : 'are') + ' recorded as 25 or over, who could not be funded on a new start.'
+            : '. Check eligibility before costing a new start.'),
+        action:'View on the register', href: standardURL(reg), external:true });
+    }
+
     if(/waiting|pending/i.test(reg.epa || '')){
       out.push({ level:'warn', title:'L' + c.level + ' ' + c.name + ' has no assessment organisation',
         detail:'You can enrol and deliver, but nobody is currently appointed to assess. On a ' + (reg.months || c.months) +
