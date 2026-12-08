@@ -13,7 +13,7 @@
    automatically when it commits a change.
    ----------------------------------------------------------------------- */
 
-const DATA_UPDATED = "2026-11-17";
+const DATA_UPDATED = "2026-12-08";
 const DATA_SOURCE  = "hand";   // "hand" or "sync"
 
 /* ---------- 1. OCCUPATIONAL ROUTES -------------------------------------
@@ -109,6 +109,26 @@ const ROUTES = {
    ----------------------------------------------------------------------- */
 
 const UPDATES = [
+  {
+    date: "2026-12-07",
+    title: "Customer Service Practitioner revised, funding band still to be set",
+    tag: { label: "Band pending", tone: "money" },
+    category: "standard", route: "business-administration",
+    standard: "Customer Service Practitioner, Level 2 (ST0072)", article: "customer-service-revision",
+    status: "in-review", urgency: "medium", pinned: false,
+    summary: "A revised standard and assessment plan are published for information only. There is no funding band and no start date yet, and AELP says the band is waiting on ministers as part of the review commissioned in June. Keep starting on version 1.1 at £3,500 until a switchover date is published.",
+    url: "https://skillsengland.education.gov.uk/apprenticeships/st0072-in-revision"
+  },
+  {
+    date: "2026-12-07",
+    title: "Customer Service Specialist revised, funding band still to be set",
+    tag: { label: "Band pending", tone: "money" },
+    category: "standard", route: "sales-marketing-procurement",
+    standard: "Customer Service Specialist, Level 3 (ST0071)", article: "customer-service-revision",
+    status: "in-review", urgency: "medium", pinned: false,
+    summary: "Same position as the Level 2. A revised standard and assessment plan are published for information only, with no funding band or start date set. Version 1.3 at £4,000 stays open for new starts until a switchover date is published.",
+    url: "https://skillsengland.education.gov.uk/apprenticeships/st0071-in-revision"
+  },
   {
     date: "2026-11-17",
     title: "Milburn review puts apprenticeships at the centre of the NEET plan",
@@ -458,6 +478,36 @@ const UPDATES = [
    ----------------------------------------------------------------------- */
 
 const ARTICLES = [
+  {
+    id: "customer-service-revision",
+    icon: "handshake",
+    summary: "New versions of the Level 2 practitioner and Level 3 specialist are published for information. No band, no start date, and nothing changes for starts today.",
+    title: "Customer service apprenticeships revised: what to do before the band is set",
+    date: "2026-12-07",
+    route: "",
+    tag: "Standard",
+    urgency: "medium",
+    standfirst: "Two high volume standards are being rewritten. The money comes last.",
+    body: [
+      "Skills England has published revised versions of Customer Service Practitioner at Level 2 (ST0072) and Customer Service Specialist at Level 3 (ST0071). Both cover a revised occupational standard and a new assessment plan, and both appeared on the register as version 2.0 in development on 7 December. <b>Neither has a funding band or a start date yet</b>, so nothing changes for anyone you start today.",
+
+      "<b class=\"psub\">What is set and what is not</b>The new versions keep the same level, typical duration and off-the-job minimum as the ones they replace: 12 months and 278 hours at Level 2, 15 months and 348 hours at Level 3. What is missing is the band. The register lists none for either new version, and Skills England's own pages say a lead-in period of up to six months starts only once the apprenticeship is approved for delivery with a funding band. So the switchover cannot happen before the band is agreed, and it could come up to six months after.",
+
+      "<b class=\"psub\">Why the band is the part to watch</b>In June the skills minister asked Skills England to advise which standards may not be funded at a sufficient level, starting with those most used by under-25s, with priority standards identified by July and recommended rates by October. The Level 2 band has been £3,500 since 2018 and the Level 3 has sat at £4,000 since it launched. AELP's Simon Ashworth has said the band decision for these two is waiting on final ministerial approval. Until it is published an uplift is plausible but not confirmed, so do not price on it.",
+
+      "<b class=\"psub\">What to do now</b>Providers: read the new assessment plans and start mapping your curriculum to them, because the lead-in can be short once the band lands. Assessment organisations: the same, plus a view on capacity, since every cohort will need to be on the right plan. Employers: nothing to change on current starts, and the band in force at an apprentice's start date is the one that applies for the whole programme.",
+
+      "<b class=\"psub\">The compliance point</b>When a switchover date is published, starts either side of it sit on different assessment plans and cannot be moved between them later. Record the version against each learner's start date, not against whatever the standard page says on the day you look.",
+
+      "This page will be updated when the register carries a band and a start date for either standard."
+    ],
+    sources: [
+      { label: "Skills England, Customer service practitioner (ST0072), revised version", url: "https://skillsengland.education.gov.uk/apprenticeships/st0072-in-revision" },
+      { label: "Skills England, Customer service specialist (ST0071), revised version", url: "https://skillsengland.education.gov.uk/apprenticeships/st0071-in-revision" },
+      { label: "DWP, Apprenticeship funding bands reviews, letter from the Minister for Skills, June 2026", url: "https://www.gov.uk/government/publications/apprenticeship-funding-bands-reviews" },
+      { label: "FE Week, Apprenticeship funding band review ordered by skills minister, 22 June 2026", url: "https://feweek.co.uk/apprenticeship-funding-band-review-ordered-by-skills-minister/" }
+    ]
+  },
   {
     id: "milburn-review",
     icon: "signpost",
@@ -1090,6 +1140,14 @@ const ARTICLES = [
    ----------------------------------------------------------------------- */
 
 const HORIZON = [
+  {
+    window: "Winter 2026/27",
+    title: "Funding band decisions from the June review",
+    confidence: "signalled",
+    risk: "medium",
+    detail: "In June the skills minister asked Skills England which standards used by young people are underfunded, with recommended rates due by October. Customer Service Practitioner (Level 2) and Customer Service Specialist (Level 3) now have revised versions on the register with no band set, and AELP says the decision is waiting on ministers. A lead-in of up to six months starts once a band is approved.",
+    watch: "The band each revised standard is approved with, and the switchover date that follows. Until then the current £3,500 and £4,000 bands apply."
+  },
   {
     window: "December 2026 to early 2027",
     title: "Government response to the Milburn review",
