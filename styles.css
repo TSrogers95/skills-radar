@@ -5097,3 +5097,167 @@ blockquote, .standfirst{ font-family:var(--serif); font-style:italic; }
   .ctaterms{ font-size:12px; }
   .ctalink{ padding:0; font-size:12.5px; }
 }
+
+/* =====================================================================
+   CIVIC THEME
+   =====================================================================
+
+   A restyle in the idiom of a government service: flat, high contrast,
+   all sans, heavy headings, underlined links, square edges, rules rather
+   than decoration. The point is the plainness. A compliance tool reads as
+   more trustworthy when it looks like a form you have to fill in than
+   when it looks like a magazine.
+
+   What this deliberately does NOT do, and why.
+
+   GDS publish the GOV.UK Design System openly, but their guidance for
+   services that are not on GOV.UK is explicit: do not use the crown, the
+   GOV.UK logotype, the GDS Transport typeface, or the GOV.UK brand
+   colours. That guidance is written for government services. A private
+   site has less licence, not more, and a site about funding compliance
+   that looks like it was issued by the department is a site that is
+   implying something untrue.
+
+   So this borrows the structure and the typographic discipline, which
+   are nobody's property, and keeps Skills Radar's own ink and teal. No
+   crown, no GOV.UK blue or black, no Transport. Public Sans is already
+   loaded here and is the US government's open typeface, drawn for this
+   exact job, so the civic feel comes from a face we are entitled to use.
+
+   This block is additive and CSS only. No markup or script changed, so
+   removing it from here down restores the previous design exactly.
+   ===================================================================== */
+
+:root{
+  /* One line does most of the work. Every serif heading on the site
+     resolves through these two, so pointing them at the sans flips the
+     whole thing from editorial to official. */
+  --display: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --serif:   'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+
+  /* White, not cream. Cream reads as a printed magazine; official
+     services are white with grey rules doing the dividing. */
+  --paper:#FFFFFF;
+  --surface:#FFFFFF;
+  --line:#B1B4B6;
+  --line-strong:#505A5F;
+
+  --text:#0B0C0C;
+  --text-2:#505A5F;
+  --text-3:#6F7B7E;
+}
+
+/* ---------- Type ---------- */
+
+body{ font-size:17px; line-height:1.55; letter-spacing:0; }
+
+h1, h2, h3, h4,
+.wordmark, .hero, .pagehead h1, .factbox h2, .dsum{
+  font-family:var(--display);
+  font-weight:700;
+  letter-spacing:-0.01em;
+}
+
+h1, .pagehead h1{ font-size:44px; line-height:1.1; }
+h2{ font-size:28px; line-height:1.18; }
+h3{ font-size:20px; line-height:1.25; }
+
+/* A standfirst is information, not a flourish. */
+.hero, .dsum{ font-weight:400; letter-spacing:0; }
+
+/* Upright, not italic. Newsreader had a drawn italic worth using. Public
+   Sans does not, so the browser slants it instead, and a faked italic at
+   standfirst size looks like a rendering fault rather than emphasis. */
+.pstand, .joinlede, .ctahook em, .joinhero h1 em, .pathways span.more,
+.noband, .wordmark em{
+  font-style:normal;
+}
+.pstand{ color:var(--text-2); font-weight:400; }
+
+/* ---------- Links ---------- */
+
+/* Underlined in running text, because an official service does not rely
+   on colour alone to say what is clickable.
+
+   Scoped to prose on purpose. Underlining every link caught the wordmark,
+   the navigation and the button label, which turned the top of the page
+   into a mess of lines and made the chrome look like body copy. A link
+   inside a sentence needs the underline. A link that is already a button,
+   a tab or a whole card does not. */
+p a, li a, dd a, .dsum a, .fbextra a, .notice a, .prose a{
+  text-decoration:underline;
+  text-underline-offset:2px;
+  text-decoration-thickness:1px;
+}
+p a:hover, li a:hover, dd a:hover, .prose a:hover{ text-decoration-thickness:3px; }
+
+/* These sit inside paragraphs but are not prose links. */
+.card, .arow, a.btn, .stdlink, .agecap, .ctag, .tag{ text-decoration:none !important; }
+
+/* A focus state you cannot miss, in our own colour rather than the
+   yellow that belongs to GOV.UK. */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, summary:focus-visible{
+  outline:3px solid var(--low);
+  outline-offset:0;
+  box-shadow:0 2px 0 0 var(--ink);
+  text-decoration:none;
+}
+
+/* ---------- The flag ---------- */
+
+/* Flat. The gradient and the radar arcs were the most magazine-like
+   thing on the page, so they go. */
+.backdrop, .scanlines{ display:none !important; }
+
+.masthead{ background:var(--ink) !important; }
+.masthead::after{ height:10px; background:var(--low); }
+.titleblock{ padding:28px 0 22px; }
+
+.wordmark{ font-weight:700; letter-spacing:-0.02em; }
+.wordmark em{ font-style:normal; font-weight:700; }
+.wrule{ display:none; }
+
+/* ---------- Buttons ---------- */
+
+/* Solid, square, with the darker edge underneath that makes a button
+   look pressable without a shadow. */
+.btn, button.btn, a.btn, .cta .go, .showall, .trialbtn{
+  font-family:var(--sans);
+  font-weight:700;
+  border:0;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.28);
+  padding:11px 18px;
+}
+.btn:hover, a.btn:hover, .cta .go:hover, .showall:hover{
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.42);
+}
+.btn:active, a.btn:active{ box-shadow:none; transform:translateY(1px); }
+
+/* ---------- Rules, not cards ---------- */
+
+.card, .arow, .readcard, .fbextra{ border-color:var(--line); }
+
+/* ---------- Tables ---------- */
+
+table.std th{
+  font-family:var(--sans); font-weight:700;
+  border-bottom:2px solid var(--text); color:var(--text);
+}
+table.std td{ border-bottom:1px solid var(--line); }
+
+/* ---------- Panels that carry a warning ---------- */
+
+/* The thick left border is the clearest borrowed idea here, and it is a
+   border, not a brand. */
+.fbcaution, .dcaution, .notice{
+  border-left-width:5px;
+  border-left-style:solid;
+}
+
+/* Known, and deliberately not fixed here. The standards table measures
+   490px of content against a 390px phone, so it already scrolled sideways
+   before this theme existed; the larger body size adds about 20px to that.
+   The real fix is a scroll container around the table, which is a markup
+   change and does not belong in a restyle that has to stay revertible in
+   one move. */
