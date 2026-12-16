@@ -5261,3 +5261,137 @@ table.std td{ border-bottom:1px solid var(--line); }
    The real fix is a scroll container around the table, which is a markup
    change and does not belong in a restyle that has to stay revertible in
    one move. */
+
+/* =====================================================================
+   SKELETON, AND THE HANDOFF TO THE REAL FEED
+   ===================================================================== */
+
+/* The placeholder reuses the real band, kanban, col and colbody classes, so
+   the frame around it is not a copy that can drift: only the contents of a
+   card are stand-ins. Each stand-in is sized to the thing it stands for, so
+   the swap moves nothing. */
+
+/* Each stand-in occupies the full height of the line it replaces, so the
+   column adds up to the same total, but the grey bar inside it is drawn at
+   the height of the text rather than the height of the line. A bar filling
+   the whole line box is what makes a skeleton look like a brick wall. */
+.sk{
+  display:block;
+  position:relative;
+  background:none;
+}
+.sk::before{
+  content:'';
+  position:absolute; left:0; right:0; top:50%;
+  height:var(--bar, 10px);
+  transform:translateY(-50%);
+
+  /* The shimmer is the bar's own background sliding across it, which needs
+     no second element and no overflow clipping. */
+  background-image:linear-gradient(90deg,
+    #E6E4DF 0%, #E6E4DF 42%, #F4F3F0 50%, #E6E4DF 58%, #E6E4DF 100%);
+  background-size:300% 100%;
+  animation:skshimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes skshimmer{ from{ background-position:150% 0; } to{ background-position:-50% 0; } }
+
+.sk-h2   { width:min(240px, 60%); height:22px; --bar:15px; }
+.sk-count{ width:34px;  height:18px; --bar:13px; }
+.sk-h3   { width:min(170px, 58%); height:17px; --bar:11px; margin-bottom:6px; }
+.sk-line { width:100%; height:17px; --bar:10px; }
+.sk-line.short{ width:min(230px, 72%); }
+
+/* Measured against a real card rather than guessed: 15/17/14 padding, and
+   children of 20, 19, 20 and 14 with 6, 2, 9 and 6 beneath them. */
+.sk-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:3px solid var(--line-strong);
+  padding:15px 17px 14px;
+  margin-bottom:9px;
+}
+.sk-card:last-child{ margin-bottom:0; }
+
+.sk-t   { width:82%;   height:20px; --bar:13px; margin-bottom:6px; }
+.sk-tag { width:104px; height:19px; --bar:10px; margin-bottom:2px; }
+/* 2px, not the 6px the real date carries beneath it. Some of that 6 is
+   absorbed where the real card's line boxes land on fractions, so copying
+   it left the placeholder 4px tall. Measured, not reasoned. */
+.sk-date{ width:86px;  height:14px; --bar:9px;  margin-bottom:2px; }
+
+/* Inside a card this stands in for the summary paragraph, which is taller
+   and has more beneath it than the blurb in a band head. */
+.sk-card .sk-line{ height:20px; --bar:11px; margin-bottom:9px; }
+
+/* The band head stacks its title and count on one line, as the real one
+   does, so the column below starts at the same y. */
+.skel .bandtitle{ display:flex; align-items:center; gap:10px; }
+
+/* The handoff. First paint only: a filter or a search re-renders through
+   the same function, and fading on a keystroke would read as lag. */
+#board.handoff{ animation:boardin .22s ease-out both; }
+@keyframes boardin{ from{ opacity:0; } to{ opacity:1; } }
+
+/* Loading is not a reason to move something in front of someone who has
+   asked for less movement. The shapes stay, the light stops. */
+@media (prefers-reduced-motion: reduce){
+  .sk::before{ animation:none; background-position:0 0; }
+  #board.handoff{ animation:none; }
+}
+
+/* =====================================================================
+   SEARCH, COLLAPSED TO AN ICON ON A PHONE
+   ===================================================================== */
+
+/* Hidden at desktop widths, where the row has space for both and a box you
+   can already see is better than a box you have to summon. */
+.searchtoggle{ display:none; }
+
+@media (max-width:720px){
+  /* One row, and it stays one row. Left to wrap, the five filter tabs took
+     two lines and the icon was pushed onto a third, which added a row
+     instead of saving one. The tabs scroll sideways instead and the icon
+     holds the right-hand end. */
+  .controlgrid{ flex-wrap:nowrap; align-items:center; gap:10px; }
+
+  .tabs{
+    flex:1 1 auto; min-width:0;
+    flex-wrap:nowrap; overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{ display:none; }
+  .tabs button{ flex:0 0 auto; }
+
+  .searchtoggle{
+    display:inline-flex; align-items:center; justify-content:center;
+    flex:0 0 auto;
+    width:42px; height:42px; padding:0;
+    background:var(--surface); border:1px solid var(--line-strong);
+    color:var(--text); cursor:pointer;
+  }
+  .searchtoggle svg{ width:19px; height:19px; display:block; }
+
+  /* Open, it reads as a pressed control rather than another thing to tap. */
+  .searchtoggle[aria-expanded="true"]{
+    background:var(--ink); border-color:var(--ink); color:#fff;
+  }
+
+  /* The box takes a row of its own underneath rather than squeezing in
+     beside the tabs, which is the squeeze this is here to undo. Wrapping
+     goes back on only while it is open, so the box has a line to drop to. */
+  .controlgrid .searchbox{ display:none; }
+  .controlgrid.searchopen{ flex-wrap:wrap; }
+
+  /* Basis zero, not auto. Wrapping decides by each item's basis before any
+     shrinking happens, so tabs asking for their full content width pushed
+     the icon onto a line of its own the moment wrap came back on. At zero
+     they take what is left of the row and scroll inside it, and only the
+     search box drops to the next line. */
+  .controlgrid.searchopen .tabs{ flex:1 1 0; }
+
+  .controlgrid.searchopen .searchbox{
+    display:flex; order:9; flex:1 1 100%; margin-top:10px;
+  }
+}

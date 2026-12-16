@@ -131,7 +131,44 @@
     <a class="keyhelp" href="#starthere" id="showstart">New here?</a>
   </div>
   <div id="routecontext"></div>
-  <div id="board"></div>
+
+  <!-- The feed is built by script from the register, which takes most of a
+       second on this machine and longer on a phone over mobile data. Until
+       now that time was a blank panel, which reads as a broken page rather
+       than a loading one.
+
+       These are the real band, column and card shapes at the real sizes, so
+       when the script swaps them for the actual feed nothing moves. They
+       carry no text, and aria-hidden plus aria-busy keep a screen reader out
+       of them: a placeholder is scaffolding, not something to read out. -->
+  <div id="board" aria-busy="true">
+    <div class="skel" aria-hidden="true">
+      <section class="band lead">
+        <div class="bandhead">
+          <div class="bandtitle"><span class="sk sk-h2"></span><span class="sk sk-count"></span></div>
+          <span class="sk sk-line"></span>
+        </div>
+        <div class="kanban two">
+          <section class="col">
+            <div class="colhead"><span class="sk sk-h3"></span><span class="sk sk-line short"></span></div>
+            <div class="colbody">
+              <div class="sk-card"><span class="sk sk-t"></span><span class="sk sk-tag"></span><span class="sk sk-line"></span><span class="sk sk-date"></span></div>
+              <div class="sk-card"><span class="sk sk-t"></span><span class="sk sk-tag"></span><span class="sk sk-line"></span><span class="sk sk-date"></span></div>
+              <div class="sk-card"><span class="sk sk-t"></span><span class="sk sk-tag"></span><span class="sk sk-line"></span><span class="sk sk-date"></span></div>
+            </div>
+          </section>
+          <section class="col">
+            <div class="colhead"><span class="sk sk-h3"></span><span class="sk sk-line short"></span></div>
+            <div class="colbody">
+              <div class="sk-card"><span class="sk sk-t"></span><span class="sk sk-tag"></span><span class="sk sk-line"></span><span class="sk sk-date"></span></div>
+              <div class="sk-card"><span class="sk sk-t"></span><span class="sk sk-tag"></span><span class="sk sk-line"></span><span class="sk sk-date"></span></div>
+              <div class="sk-card"><span class="sk sk-t"></span><span class="sk sk-tag"></span><span class="sk sk-line"></span><span class="sk sk-date"></span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </div>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -429,7 +466,28 @@ function renderBoard(filter, query){
       '<div class="kanban ' + (colDefs.length === 1 ? 'one' : 'two') + '">' + cols + '</div></section>';
   });
 
-  document.getElementById('board').innerHTML = html;
+  /* The handoff from the placeholder to the real feed.
+
+     Writing the feed in replaces the skeleton on its own. What is added
+     here is the pair of things that make the swap read as one step rather
+     than a flicker: aria-busy comes off, so a screen reader stops being
+     told the region is still filling, and the first paint fades rather than
+     snaps.
+
+     Only the first paint. Every later render is a filter or a search, where
+     the person is waiting on their own keystroke and a fade would feel like
+     lag. */
+  const boardEl = document.getElementById('board');
+  const firstPaint = !boardEl.dataset.painted;
+
+  boardEl.innerHTML = html;
+  boardEl.removeAttribute('aria-busy');
+
+  if(firstPaint){
+    boardEl.dataset.painted = '1';
+    boardEl.classList.add('handoff');
+    setTimeout(() => boardEl.classList.remove('handoff'), 320);
+  }
 
   document.querySelectorAll('.card').forEach(c => {
     c.addEventListener('click', () => openDetail(FEEDINDEX[+c.dataset.i]));

@@ -1679,3 +1679,83 @@ function forecastCohort(standard, count, startMonth, under25){
     hypothetical: true
   };
 }
+
+/* ---------- Search, collapsed to an icon on a phone ----------
+
+   The filter tabs and the search box share one row. On a 390px screen the
+   box wins and shoves the tabs off the edge, which hides the control people
+   reach for first. Collapsed to a button, the row belongs to the tabs again
+   and the box is one tap away.
+
+   The button is in the markup at every width and CSS decides whether it
+   shows, so there is no resize listener to get wrong and no state to
+   rebuild when a phone is turned sideways.
+
+   Written once because all four pages that carry a search box share this
+   markup: the feed, standards, the rules and the articles list. */
+function wireSearchExpand(){
+  const grid  = document.querySelector('.controlgrid');
+  const box   = grid && grid.querySelector('.searchbox');
+  const input = box && box.querySelector('input[type="search"]');
+  if(!grid || !box || !input) return;
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'searchtoggle';
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-controls', input.id || 'search');
+  toggle.setAttribute('aria-label', 'Search');
+  toggle.innerHTML =
+    '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">' +
+      '<circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+      '<path d="M12.8 12.8 L17.3 17.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+    '</svg>';
+
+  grid.insertBefore(toggle, box);
+
+  const open = () => {
+    grid.classList.add('searchopen');
+    toggle.setAttribute('aria-expanded', 'true');
+    input.focus();
+  };
+  const close = () => {
+    grid.classList.remove('searchopen');
+    toggle.setAttribute('aria-expanded', 'false');
+  };
+
+  toggle.addEventListener('click', () => {
+    grid.classList.contains('searchopen') ? close() : open();
+  });
+
+  /* Closing on blur has to allow for the clear button, which lives inside
+     the box: tapping it moves focus and would otherwise collapse the box
+     before the tap lands. focusout carries where focus went, so a move
+     inside the box is not a close.
+
+     It also stays open while there is a search in it. Collapsing then would
+     hide the reason the list underneath looks short. */
+  box.addEventListener('focusout', e => {
+    if(box.contains(e.relatedTarget)) return;
+    if(!input.value.trim()) close();
+  });
+
+  /* Escape clears and closes, which is what a keyboard expects of anything
+     that opened over the top of something else. The input event is fired by
+     hand because setting value in script does not raise one, and the page's
+     own filter listens for it. */
+  input.addEventListener('keydown', e => {
+    if(e.key !== 'Escape') return;
+    if(input.value){
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    close();
+    toggle.focus();
+  });
+}
+
+/* Guarded because build.js runs this file with no DOM to read the data
+   helpers out of it. */
+if(typeof document !== 'undefined'){
+  document.addEventListener('DOMContentLoaded', wireSearchExpand);
+}
