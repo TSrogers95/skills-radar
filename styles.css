@@ -5405,3 +5405,18 @@ table.std td{ border-bottom:1px solid var(--line); }
   .aboutme{ display:block; }
   .aboutme img{ width:140px; margin:0 0 14px; }
 }
+
+/* ---------- The secondary nav item ----------
+
+   Pushed to the far end and lighter than the rest, so About is reachable
+   from the top of every page without standing alongside the five that
+   people actually came for. On a narrow screen the row scrolls rather than
+   wrapping, so it keeps its place at the end. */
+
+.nav a.alt{
+  margin-left:auto;
+  font-size:13px; font-weight:400;
+  color:#728684;
+}
+.nav a.alt:hover{ color:#CBD8D5; }
+.nav a.alt.on{ color:#FFFFFF; border-bottom-color:#6ED0B6; }

@@ -25,10 +25,25 @@ const PAGES = [
   { file: "members.html",    label: "Members" }
 ];
 
+/* Kept apart from PAGES on purpose. About belongs at the top, because
+   somebody deciding whether to trust a funding figure should be able to
+   find out who is behind it without hunting in the footer. It is not
+   somewhere anyone goes twice, though, so it sits at the far end of the
+   row and carries less weight than the five pages that do the work. */
+const NAV_SECONDARY = [
+  { file: "about.html", label: "About" }
+];
+
 function navHTML(current){
-  return '<nav class="nav">' + PAGES.map(p =>
-    '<a href="' + p.file + '"' + (p.file === current ? ' class="on"' : '') + '>' + p.label + '</a>'
-  ).join('') + '</nav>';
+  const link = (p, cls) =>
+    '<a href="' + p.file + '" class="' + cls + (p.file === current ? ' on' : '') + '">' +
+      p.label +
+    '</a>';
+
+  return '<nav class="nav">' +
+    PAGES.map(p => link(p, '')).join('') +
+    NAV_SECONDARY.map(p => link(p, 'alt')).join('') +
+  '</nav>';
 }
 
 /* Concentric arcs sweeping out of the corner, the radar idea without a
