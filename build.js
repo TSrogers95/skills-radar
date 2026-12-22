@@ -411,6 +411,7 @@ function sitemap(articles, guides){
     { loc: '/standards', pri: '0.9', freq: 'weekly' },
     { loc: '/rules', pri: '0.8', freq: 'weekly' },
     { loc: '/guides/', pri: '0.9', freq: 'monthly' },
+    { loc: '/about', pri: '0.5', freq: 'yearly' },
     { loc: '/privacy', pri: '0.3', freq: 'yearly' },
     { loc: '/terms', pri: '0.3', freq: 'yearly' }
   ];
@@ -461,6 +462,7 @@ const PAGES = [
   { file: 'rules.html',     loc: '/rules' },
   { file: 'members.html',   loc: '/members' },
   { file: 'account.html',   loc: '/account' },
+  { file: 'about.html',     loc: '/about' },
   { file: 'privacy.html',   loc: '/privacy' },
   { file: 'terms.html',     loc: '/terms' }
 ];
