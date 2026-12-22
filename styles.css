@@ -5386,3 +5386,22 @@ table.std td{ border-bottom:1px solid var(--line); }
     display:flex; order:9; flex:1 1 100%; margin-top:10px;
   }
 }
+
+/* ---------- The portrait on the About page ----------
+
+   Small, and beside the text rather than above it. A face at the top of a
+   page is a personal site; a face next to the sentence that says who is
+   writing is a byline, which is what this is for. It stacks on a phone
+   where there is no room for a column beside it. */
+
+.aboutme{ display:flex; gap:22px; align-items:flex-start; margin:0 0 18px; }
+.aboutme img{
+  flex:0 0 auto; width:150px; height:auto; display:block;
+  border:1px solid var(--line);
+}
+.aboutme p{ margin:0; }
+
+@media (max-width:620px){
+  .aboutme{ display:block; }
+  .aboutme img{ width:140px; margin:0 0 14px; }
+}
