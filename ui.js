@@ -141,8 +141,14 @@ function titleBlockHTML(stampHTML, withCta){
     catch(e){ console.error('call to action could not render:', e.message); }
   }
   return '<div class="titleblock">' + backdropHTML() +
+    /* No marker before the labels. There was a small mint dot here that
+       pulsed, drawn as a circle, but the square-corners rule later in the
+       stylesheet overrode its radius and it rendered as a blinking square
+       in the top corner of every page. A glowing shape that means nothing,
+       sitting above an all-caps tracked-out strip, is the house style of a
+       generated landing page, and this site is asking people to trust it
+       with funding rules. */
     '<div class="markrule">' +
-      '<span class="pulse" aria-hidden="true"></span>' +
       '<span class="lbl">' +
         '<a href="standards.html">Apprenticeships</a>' +
         '<a href="rules.html">Funding</a>' +

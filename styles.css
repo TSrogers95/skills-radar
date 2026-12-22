@@ -1703,17 +1703,11 @@ table.std .ctag{ display:inline-block; }
   background:linear-gradient(90deg, #2A5049, rgba(42,80,73,0));
 }
 
-.pulse{
-  width:7px; height:7px; border-radius:50%;
-  background:#6ED0B6; flex:none; position:relative;
-  box-shadow:0 0 0 0 rgba(110,208,182,0.6);
-  animation:pulse 2.6s ease-out infinite;
-}
-@keyframes pulse{
-  0%   { box-shadow:0 0 0 0 rgba(110,208,182,0.5); }
-  70%  { box-shadow:0 0 0 9px rgba(110,208,182,0); }
-  100% { box-shadow:0 0 0 0 rgba(110,208,182,0); }
-}
+/* The pulsing marker that used to sit here is gone, along with its
+   keyframes. Kept as a note rather than deleted silently, because the dot
+   looked deliberate in isolation and is the sort of thing that gets added
+   back: it was squared off by the global corner rule and read as a blinking
+   square in the top corner of every page. */
 
 /* ---------- Wordmark ---------- */
 
@@ -1850,9 +1844,6 @@ table.std .ctag{ display:inline-block; }
   -webkit-text-fill-color:transparent; color:#6ED0B6;
 }
 
-@media (prefers-reduced-motion: reduce){
-  .pulse{ animation:none; }
-}
 
 @media (max-width:760px){
   .titleblock{ padding:30px 0 24px; }
